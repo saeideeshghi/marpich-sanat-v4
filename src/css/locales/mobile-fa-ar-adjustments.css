@@ -724,3 +724,50 @@ body[data-page="contact"] .contact-copy-short {
         margin-block-start: 4px !important;
     }
 }
+
+/* Persian contact commitments keep two readable lines on small screens. */
+@media (max-width: 767px) {
+    html[lang="fa"]
+        body[data-page="contact"]
+        .contact-benefits__grid
+        > .benefit-item
+        > p.site-card__description:not([hidden]) {
+        display: block !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: unset !important;
+        line-clamp: unset !important;
+        white-space: normal !important;
+        max-height: none !important;
+        min-height: 3.2em;
+        overflow: visible !important;
+        line-height: 1.6 !important;
+        text-overflow: clip !important;
+    }
+}
+
+/* Keep contact commitments consistent across mobile and tablet widths. */
+@media (max-width: 1179px) {
+    html:where([lang="fa"], [lang="ar"])
+        body[data-page="contact"]
+        .contact-benefits__grid
+        > .benefit-item
+        > p.site-card__description:not([hidden]) {
+        display: block !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: unset !important;
+        line-clamp: unset !important;
+        white-space: normal !important;
+        max-height: none !important;
+        min-height: 3.2em;
+        overflow: visible !important;
+        line-height: 1.6 !important;
+        font-size: 14px !important;
+        text-overflow: clip !important;
+    }
+    html:where([lang="fa"], [lang="ar"]) body[data-page="contact"] .contact-benefits .contact-copy-full {
+        display: inline;
+    }
+    html:where([lang="fa"], [lang="ar"]) body[data-page="contact"] .contact-benefits .contact-copy-short {
+        display: none;
+    }
+}

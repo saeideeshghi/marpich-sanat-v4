@@ -92,7 +92,7 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     direction: ltr;
-    grid-template-rows: 200px 208px 196px;
+    grid-template-rows: minmax(200px, auto) minmax(208px, auto) minmax(196px, auto);
     gap: 16px;
     padding-top: 64px;
 }
@@ -429,7 +429,10 @@ body[data-page="industries"] .industry-card__tag {
     /* Mobile mosaic matches the approved mobile reference. */
     .industries-featured {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: 184px 132px 150px 145px 145px;
+        grid-template-rows: minmax(184px, auto) minmax(132px, auto) minmax(150px, auto) minmax(145px, auto) minmax(
+                145px,
+                auto
+            );
         gap: 8px;
     }
 

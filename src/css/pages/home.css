@@ -661,14 +661,14 @@ body[data-page="home"] .home-process-step > :is(h3, p) {
     object-fit: contain;
 }
 
-/* Preserve the full service note in the DOM/title while keeping card rows short. */
+/* Concise service summaries remain fully readable on narrow cards. */
 body[data-page="home"] .home-project__services {
     display: block;
     min-width: 0;
     max-width: 100%;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
 }
 body[data-page="home"] .home-why__accent {
     display: block;
@@ -759,5 +759,246 @@ html:is([lang="fa"], [lang="ar"]) .home-partners[data-separator-aligned="true"] 
         white-space: nowrap;
         overflow-wrap: normal;
         text-wrap: nowrap;
+    }
+}
+
+/* Product summaries reserve three lines across the localized homepages. */
+body[data-page="home"]:not(#home-product-description-reset)
+    main
+    #products
+    .home-products-grid
+    article
+    p.site-card__description:not([hidden]) {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3 !important;
+    line-clamp: 3 !important;
+    height: auto !important;
+    min-height: 3lh !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    white-space: normal !important;
+}
+
+/* Compact home product cards use only the space their summary needs. */
+@media (max-width: 1179px) {
+    body[data-page="home"]:not(#home-product-description-reset)
+        main
+        #products
+        .home-products-grid
+        article
+        p.site-card__description:not([hidden]) {
+        min-height: 0 !important;
+    }
+}
+
+/* Keep compact product content clear of the image and its actions together. */
+@media (max-width: 1179px) {
+    body[data-page="home"]:not(#compact-home-card-reset) #products .home-products-grid > article {
+        height: auto !important;
+    }
+    body[data-page="home"]:not(#compact-home-card-reset) #products .site-card__body {
+        padding: 16px 14px 14px !important;
+        min-height: 0 !important;
+        flex: initial;
+    }
+    body[data-page="home"]:not(#compact-home-card-reset) #products .home-products-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center !important;
+        gap: 4px 12px !important;
+        margin-top: 12px !important;
+        padding-top: 0 !important;
+    }
+    body[data-page="home"]:not(#compact-home-card-reset) #products .home-products-actions > a {
+        min-height: 40px;
+        margin: 0 !important;
+        padding-block: 0 !important;
+    }
+}
+/* Tablet and wide phones use a thumbnail beside the article copy. */
+@media (min-width: 480px) and (max-width: 1179px) {
+    body[data-page="home"]:not(#compact-home-card-reset) #articles .home-article__row {
+        align-items: center;
+    }
+    body[data-page="home"]:not(#compact-home-card-reset) #articles .home-article__media > img {
+        width: 100%;
+        height: 100% !important;
+        object-fit: cover;
+    }
+}
+@media (max-width: 479px) {
+    body[data-page="home"]:not(#compact-home-card-reset) #articles .home-article__media > img {
+        height: 100% !important;
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+/* Home article excerpts remain fully visible beside or below their thumbnail. */
+body[data-page="home"]:not(#home-article-description-reset)
+    main
+    #articles
+    .home-article__row
+    .home-article__description:not([hidden]) {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+}
+body[data-page="home"]:not(#home-article-description-reset) main #articles .home-article__row {
+    height: auto !important;
+}
+
+/* Let article copy use the full row on compact layouts. */
+@media (max-width: 1179px) {
+    body[data-page="home"]:not(#home-article-description-reset) main #articles .home-article__row {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px;
+    }
+    body[data-page="home"]:not(#home-article-description-reset) main #articles .home-article__media {
+        grid-column: 1 !important;
+        width: 100% !important;
+        height: 120px !important;
+    }
+    body[data-page="home"]:not(#home-article-description-reset) main #articles .home-article__row > div:nth-of-type(2) {
+        grid-column: 1;
+        width: 100%;
+    }
+    body[data-page="home"]:not(#home-article-description-reset) main #articles .home-article__row > a {
+        grid-column: 1;
+        justify-self: end;
+        min-height: 32px;
+        min-width: 32px;
+    }
+}
+
+/* Give compact home cards consistent breathing room around their media. */
+@media (max-width: 1179px) {
+    body[data-page="home"]:not(#home-card-spacing-reset)
+        main
+        :is(.home-expertise-grid, .home-projects-grid, .home-products-grid) {
+        gap: 20px !important;
+    }
+    body[data-page="home"]:not(#home-card-spacing-reset)
+        main
+        :is(.home-expertise-grid, .home-projects-grid)
+        > article
+        > div:last-child {
+        padding: 18px 16px 16px !important;
+    }
+    body[data-page="home"]:not(#home-card-spacing-reset) main .home-expertise-grid .site-card__title {
+        height: auto !important;
+        max-height: none !important;
+        white-space: normal !important;
+        overflow-wrap: break-word;
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2 !important;
+        line-clamp: 2 !important;
+    }
+}
+
+/* Reset saved per-card heights that squeeze compact expertise content. */
+@media (max-width: 1179px) {
+    html
+        body[data-page="home"]:not(#home-expertise-spacing-reset)
+        main
+        .home-expertise-grid
+        > article
+        > div:nth-of-type(2) {
+        padding: 22px 16px 18px !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+    html
+        body[data-page="home"]:not(#home-expertise-spacing-reset)
+        main
+        .home-expertise-grid
+        > article
+        > div:nth-of-type(2)
+        > h3.site-card__title {
+        margin: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        line-height: 1.65 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        display: block !important;
+    }
+    html
+        body[data-page="home"]:not(#home-expertise-spacing-reset)
+        main
+        .home-expertise-grid
+        > article
+        > div:nth-of-type(2)
+        > h3
+        + span {
+        margin-top: 6px !important;
+        margin-bottom: 12px !important;
+        flex-shrink: 0;
+    }
+    html
+        body[data-page="home"]:not(#home-expertise-spacing-reset)
+        main
+        .home-expertise-grid
+        > article
+        > div:nth-of-type(2)
+        > p.site-card__description:not([hidden]) {
+        display: -webkit-box !important;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2 !important;
+        line-clamp: 2 !important;
+        height: auto !important;
+        min-height: 2lh !important;
+        max-height: none !important;
+        white-space: normal !important;
+        margin-top: 0 !important;
+        margin-bottom: 12px !important;
+        flex-shrink: 0;
+    }
+}
+
+/* Narrow expertise cards can use a third description line. */
+@media (max-width: 476px) {
+    html
+        body[data-page="home"]:not(#home-expertise-spacing-reset)
+        main
+        .home-expertise-grid
+        > article
+        > div:nth-of-type(2)
+        > p.site-card__description:not([hidden]) {
+        -webkit-line-clamp: 3 !important;
+        line-clamp: 3 !important;
+        min-height: 0 !important;
+    }
+}
+
+/* Single-column project cards keep their heading clear of the image. */
+@media (max-width: 639px) {
+    html
+        body[data-page="home"]:not(#home-project-spacing-reset)
+        main
+        .home-projects-grid
+        > article
+        > div:nth-of-type(2) {
+        padding-top: 22px !important;
+    }
+    html
+        body[data-page="home"]:not(#home-project-spacing-reset)
+        main
+        .home-projects-grid
+        > article
+        > div:nth-of-type(2)
+        > h3.site-card__title {
+        margin-top: 0 !important;
     }
 }
