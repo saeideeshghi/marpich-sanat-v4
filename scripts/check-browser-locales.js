@@ -117,7 +117,9 @@ try {
         );
         assert(
             await evaluate(
-                "location.pathname==='/'+'" + destination + "'+'/product-details.html'&&location.hash==='#technical'",
+                "location.pathname===" +
+                    JSON.stringify(new URL(destination + "/product-details.html", client.base).pathname) +
+                    "&&location.hash==='#technical'",
             ),
         );
         report.features[locale] = {
